@@ -1,0 +1,14 @@
+name: Runner availability diagnostic
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify runner
+        run: echo "GitHub-hosted Linux runner is available"
