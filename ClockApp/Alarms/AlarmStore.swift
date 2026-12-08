@@ -127,7 +127,7 @@ final class AlarmStore {
             ? String(localized: "Alarm")
             : item.label
         let title = LocalizedStringResource(stringLiteral: titleText)
-        let presentation = AlarmPresentation(alert: AlarmPresentation.Alert(title: title, stopButton: .stopButton))
+        let presentation = AlarmPresentation(alert: AlarmPresentation.Alert(title: title, stopButton: .clockAppStopButton))
         let attributes = AlarmAttributes<ClockAlarmMetadata>(presentation: presentation, tintColor: .orange)
 
         let time = Alarm.Schedule.Relative.Time(hour: item.hour, minute: item.minute)
@@ -233,5 +233,12 @@ final class AlarmStore {
 
     private enum AlarmSchedulingError: Error {
         case notAuthorized
+    }
+}
+
+
+extension AlarmButton {
+    static var clockAppStopButton: Self {
+        AlarmButton(text: "Stop", textColor: .black, systemImageName: "stop.fill")
     }
 }

@@ -114,7 +114,7 @@ private struct WorldClockCityRow: View {
                     .lineLimit(1)
             }
             Spacer(minLength: 8)
-            Text(now, format: .dateTime.hour().minute().timeZone(city.timeZone))
+            Text(formattedTime)
                 .font(.system(size: 38, weight: .light, design: .rounded))
                 .monospacedDigit()
                 .foregroundStyle(.white)
@@ -123,6 +123,15 @@ private struct WorldClockCityRow: View {
         }
         .padding(.vertical, 13)
         .contentShape(Rectangle())
+    }
+
+    private var formattedTime: String {
+        let formatter = DateFormatter()
+        formatter.locale = .autoupdatingCurrent
+        formatter.timeZone = city.timeZone
+        formatter.dateStyle = .none
+        formatter.timeStyle = .short
+        return formatter.string(from: now)
     }
 
     private var dayOffsetLabel: String {
