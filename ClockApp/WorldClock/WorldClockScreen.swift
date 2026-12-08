@@ -34,6 +34,10 @@ struct WorldClockScreen: View {
                     Button(isEditing ? "Done" : "Edit") {
                         withAnimation { isEditing.toggle() }
                     }
+                    .font(.system(size: 14, weight: .medium))
+                    .padding(.horizontal, 11)
+                    .padding(.vertical, 6)
+                    .background(Color(uiColor: .tertiarySystemFill), in: Capsule())
                     .disabled(selectedCityIDs.isEmpty)
                 }
                 ToolbarItem(placement: .topBarTrailing) {
@@ -187,7 +191,14 @@ private struct WorldClockCityPicker: View {
             .searchable(text: $searchText, prompt: "Search")
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button("Done") { dismiss() }
+                    Button { dismiss() } label: {
+                        Image(systemName: "xmark")
+                            .font(.system(size: 13, weight: .semibold))
+                            .foregroundStyle(.white)
+                            .frame(width: 32, height: 32)
+                            .background(Color(uiColor: .tertiarySystemFill), in: Circle())
+                    }
+                    .accessibilityLabel("Close")
                 }
             }
         }

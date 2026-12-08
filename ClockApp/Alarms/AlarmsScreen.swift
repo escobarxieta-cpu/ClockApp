@@ -3,6 +3,7 @@ import SwiftUI
 struct AlarmsScreen: View {
     @State private var store = AlarmStore()
     @State private var editorAlarm: ClockAlarmItem?
+    @State private var isEditing = false
 
     private var sleepAlarm: ClockAlarmItem? {
         store.alarms.first(where: \.isSleep)
@@ -49,18 +50,27 @@ struct AlarmsScreen: View {
                 }
             }
             .listStyle(.plain)
+            .environment(\.editMode, .constant(isEditing ? .active : .inactive))
             .navigationTitle("Alarms")
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    EditButton()
+                    Button(isEditing ? "Done" : "Edit") {
+                        withAnimation { isEditing.toggle() }
+                    }
+                    .font(.system(size: 14, weight: .medium))
+                    .padding(.horizontal, 11)
+                    .padding(.vertical, 6)
+                    .background(Color(uiColor: .tertiarySystemFill), in: Capsule())
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
                         editorAlarm = ClockAlarmItem.new()
                     } label: {
-                        Image(systemName: "plus.circle.fill")
-                            .font(.system(size: 32, weight: .regular))
-                            .symbolRenderingMode(.hierarchical)
+                        Image(systemName: "plus")
+                            .font(.system(size: 18, weight: .medium))
+                            .foregroundStyle(.white)
+                            .frame(width: 34, height: 34)
+                            .background(Color(uiColor: .tertiarySystemFill), in: Circle())
                     }
                     .accessibilityLabel("Add Alarm")
                 }
