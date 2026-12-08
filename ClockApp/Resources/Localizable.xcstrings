@@ -166,7 +166,27 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sueño | Despertar"
+            "value": "Para dormir | Despertar"
+          }
+        }
+      }
+    },
+    "Digital": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Digital"
+          }
+        }
+      }
+    },
+    "Analog": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analógico"
           }
         }
       }

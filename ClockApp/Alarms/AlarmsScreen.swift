@@ -57,9 +57,9 @@ struct AlarmsScreen: View {
                     Button(isEditing ? "Done" : "Edit") {
                         withAnimation { isEditing.toggle() }
                     }
-                    .font(.system(size: 14, weight: .medium))
-                    .padding(.horizontal, 11)
-                    .padding(.vertical, 6)
+                    .font(.system(size: 16, weight: .medium))
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 8)
                     .background(Color(uiColor: .tertiarySystemFill), in: Capsule())
                 }
                 ToolbarItem(placement: .topBarTrailing) {
@@ -67,9 +67,9 @@ struct AlarmsScreen: View {
                         editorAlarm = ClockAlarmItem.new()
                     } label: {
                         Image(systemName: "plus")
-                            .font(.system(size: 18, weight: .medium))
+                            .font(.system(size: 19, weight: .medium))
                             .foregroundStyle(.white)
-                            .frame(width: 34, height: 34)
+                            .frame(width: 44, height: 44)
                             .background(Color(uiColor: .tertiarySystemFill), in: Circle())
                     }
                     .accessibilityLabel("Add Alarm")

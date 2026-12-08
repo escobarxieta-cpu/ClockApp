@@ -34,9 +34,9 @@ struct WorldClockScreen: View {
                     Button(isEditing ? "Done" : "Edit") {
                         withAnimation { isEditing.toggle() }
                     }
-                    .font(.system(size: 14, weight: .medium))
-                    .padding(.horizontal, 11)
-                    .padding(.vertical, 6)
+                    .font(.system(size: 16, weight: .medium))
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 8)
                     .background(Color(uiColor: .tertiarySystemFill), in: Capsule())
                     .disabled(selectedCityIDs.isEmpty)
                 }
@@ -45,7 +45,10 @@ struct WorldClockScreen: View {
                         isShowingAddCity = true
                     } label: {
                         Image(systemName: "plus")
-                            .font(.system(size: 18, weight: .semibold))
+                            .font(.system(size: 19, weight: .medium))
+                            .foregroundStyle(.white)
+                            .frame(width: 44, height: 44)
+                            .background(Color(uiColor: .tertiarySystemFill), in: Circle())
                     }
                     .accessibilityLabel("Add City")
                 }
@@ -195,7 +198,7 @@ private struct WorldClockCityPicker: View {
                         Image(systemName: "xmark")
                             .font(.system(size: 13, weight: .semibold))
                             .foregroundStyle(.white)
-                            .frame(width: 32, height: 32)
+                            .frame(width: 40, height: 40)
                             .background(Color(uiColor: .tertiarySystemFill), in: Circle())
                     }
                     .accessibilityLabel("Close")
