@@ -237,6 +237,7 @@ final class AlarmStore {
 }
 
 
+@available(iOS 26.0, *)
 extension AlarmButton {
     static var clockAppStopButton: Self {
         AlarmButton(text: "Stop", textColor: .black, systemImageName: "stop.fill")
