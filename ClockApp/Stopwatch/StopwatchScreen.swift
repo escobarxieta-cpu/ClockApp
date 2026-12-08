@@ -69,7 +69,7 @@ struct StopwatchScreen: View {
     private var controls: some View {
         HStack {
             controlButton(
-                title: isRunning ? "Vuelta" : (hasElapsedTime ? "Restablecer" : "Vuelta"),
+                title: isRunning ? String(localized: "Lap") : (hasElapsedTime ? String(localized: "Reset") : String(localized: "Lap")),
                 foreground: .white,
                 fill: Color(white: 0.12),
                 isEnabled: isRunning || hasElapsedTime,
@@ -80,7 +80,7 @@ struct StopwatchScreen: View {
 
             if isRunning {
                 controlButton(
-                    title: "Detener",
+                    title: String(localized: "Pause"),
                     foreground: Color(red: 1, green: 0.36, blue: 0.34),
                     fill: Color(red: 0.30, green: 0.09, blue: 0.09),
                     isEnabled: true,
@@ -88,7 +88,7 @@ struct StopwatchScreen: View {
                 )
             } else {
                 controlButton(
-                    title: hasElapsedTime ? "Continuar" : "Iniciar",
+                    title: hasElapsedTime ? String(localized: "Continue") : String(localized: "Start"),
                     foreground: Color(red: 0.34, green: 0.86, blue: 0.57),
                     fill: Color(red: 0.08, green: 0.29, blue: 0.18),
                     isEnabled: true,
@@ -127,9 +127,9 @@ struct StopwatchScreen: View {
     private var lapSection: some View {
         VStack(spacing: 0) {
             HStack {
-                Text("VUELTA")
+                Text("Lap")
                     .frame(maxWidth: .infinity, alignment: .leading)
-                Text("TIEMPO")
+                Text("TIME")
                     .frame(width: 110, alignment: .trailing)
             }
             .font(.system(size: 11, weight: .semibold))
@@ -164,7 +164,7 @@ struct StopwatchScreen: View {
             : isSlowest ? Color(red: 1, green: 0.43, blue: 0.4) : .white.opacity(0.9)
 
         return HStack {
-            Text("Vuelta \(lap.number)")
+            Text(String.localizedStringWithFormat(NSLocalizedString("Lap %02d", comment: "Stopwatch lap label"), lap.number))
                 .foregroundStyle(tint)
                 .frame(maxWidth: .infinity, alignment: .leading)
             Text(formattedTime(lap.total))

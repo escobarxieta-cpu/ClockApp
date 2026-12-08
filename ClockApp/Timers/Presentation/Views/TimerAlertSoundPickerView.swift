@@ -67,6 +67,7 @@ struct TimerAlertSoundPickerView: View {
                     } label: {
                         Image(systemName: "xmark")
                     }
+                    .accessibilityLabel(Text("Close"))
                 }
             }
         }

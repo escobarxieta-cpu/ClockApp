@@ -26,15 +26,15 @@ struct PickerHeaderView: View {
     }
     
     var hoursTitle: String {
-        useCompactUnits ? "h" : "hours"
+        useCompactUnits ? String(localized: "h") : String(localized: "hours")
     }
     
     var minTitle: String {
-        useCompactUnits ? "m" : "min"
+        useCompactUnits ? String(localized: "m") : String(localized: "min")
     }
     
     var secTitle: String {
-        useCompactUnits ? "s" : "sec"
+        useCompactUnits ? String(localized: "s") : String(localized: "sec")
     }
 
     var body: some View {
@@ -53,7 +53,7 @@ struct PickerHeaderView: View {
 
             HStack {
                 circleActionButton(
-                    title: "Cancel",
+                    title: String(localized: "Cancel"),
                     fill: ClockTimerStyle.cancelFill,
                     foreground: ClockTimerStyle.cancelForeground,
                     isEnabled: false
@@ -64,7 +64,7 @@ struct PickerHeaderView: View {
                 Spacer()
 
                 circleActionButton(
-                    title: "Start",
+                    title: String(localized: "Start"),
                     fill: ClockTimerStyle.primaryFill(tint: Color(uiColor: .systemGreen)),
                     foreground: ClockTimerStyle.primaryForeground(tint: Color(uiColor: .systemGreen)),
                     isEnabled: draft.isValid
@@ -113,7 +113,7 @@ struct PickerHeaderView: View {
                 .pickerStyle(.wheel)
                 .frame(width: 60, alignment: .leading)
 
-                Text(String(localized: String.LocalizationValue(unit)))
+                Text(unit)
                     .font(.headline.bold())
                     .foregroundStyle(.primary)
                     .dynamicTypeSize(...DynamicTypeSize.accessibility3)

@@ -29,7 +29,7 @@ struct TimerDetailView<Provider: TimerDetailProviding>: View {
 
             HStack {
                 circleActionButton(
-                    title: "Cancel",
+                    title: String(localized: "Cancel"),
                     fill: ClockTimerStyle.cancelFill,
                     foreground: ClockTimerStyle.cancelForeground
                 ) {

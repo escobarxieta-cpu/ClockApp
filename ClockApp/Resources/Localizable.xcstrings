@@ -850,6 +850,46 @@
           }
         }
       }
+    },
+    "Close": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cerrar"
+          }
+        }
+      }
+    },
+    "Pause or Resume Timer": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausar o reanudar el temporizador"
+          }
+        }
+      }
+    },
+    "Cancel Timer": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelar temporizador"
+          }
+        }
+      }
+    },
+    "Dismiss Timer Alert": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descartar alerta del temporizador"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
