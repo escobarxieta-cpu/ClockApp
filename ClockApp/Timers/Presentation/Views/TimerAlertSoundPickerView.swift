@@ -16,9 +16,9 @@ enum TimerAlertSound: String, CaseIterable, Identifiable {
     var title: String {
         switch self {
         case .default:
-            return "Default"
+            return String(localized: "Default")
         case .alarmPitt:
-            return "Alarm Pitt"
+            return String(localized: "Alarm Pitt")
         }
     }
 

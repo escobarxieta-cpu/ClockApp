@@ -41,9 +41,9 @@ final class TimerDetailProviderFromManager: TimerDetailProviding {
 
     var actionTitle: String {
         switch item.manager.status {
-        case .running: return "Pause"
-        case .paused: return "Resume"
-        case .idle: return "Start"
+        case .running: return String(localized: "Pause")
+        case .paused: return String(localized: "Resume")
+        case .idle: return String(localized: "Start")
         }
     }
 

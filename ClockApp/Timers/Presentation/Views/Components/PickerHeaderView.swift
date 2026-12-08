@@ -113,7 +113,7 @@ struct PickerHeaderView: View {
                 .pickerStyle(.wheel)
                 .frame(width: 60, alignment: .leading)
 
-                Text(unit)
+                Text(String(localized: String.LocalizationValue(unit)))
                     .font(.headline.bold())
                     .foregroundStyle(.primary)
                     .dynamicTypeSize(...DynamicTypeSize.accessibility3)
